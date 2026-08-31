@@ -1,513 +1,1027 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWP9HFCCHE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SWP9HFCCHE');
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Domina tu Multiefectos — Ebook para guitarristas de alabanza</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #0a0d12;
-    --bg-1: #0d1117;
-    --card: #12171f;
-    --card-2: #161c25;
-    --border: #212a35;
-    --border-soft: #1a212a;
-    --green: #a3e635;
-    --green-2: #7ec924;
-    --green-dim: #3f5a1a;
-    --text: #f4f6f8;
-    --text-soft: #aab4c0;
-    --text-mute: #6d7887;
-    --radius: 20px;
-    --radius-sm: 12px;
-    --maxw: 1120px;
-    font-size: 16px;
-  }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Poppins', sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  a{color:inherit;}
-  img{max-width:100%; display:block;}
-
-  .wrap{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:0 24px;
-    position:relative;
-  }
-
-  /* Ambient glow blobs, matching the ebook's dark + green look */
-  .glow{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(90px);
-    pointer-events:none;
-    z-index:0;
-  }
-  .glow-a{ width:520px; height:520px; background:radial-gradient(circle, rgba(163,230,53,0.35), transparent 70%); top:-160px; right:-180px; }
-  .glow-b{ width:460px; height:460px; background:radial-gradient(circle, rgba(163,230,53,0.22), transparent 70%); top:900px; left:-220px; }
-  .glow-c{ width:480px; height:480px; background:radial-gradient(circle, rgba(163,230,53,0.20), transparent 70%); bottom:-160px; right:-160px; }
-
-  section{position:relative; z-index:1;}
-
-  /* ---------- Top bar ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,13,18,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border-soft);
-  }
-  .topbar-inner{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:16px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .brand{
-    font-weight:700;
-    font-size:0.95rem;
-    letter-spacing:0.02em;
-  }
-  .brand span{color:var(--green);}
-  .topbar-cta{
-    display:none;
-  }
-  @media(min-width:720px){
-    .topbar-cta{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      background:var(--green);
-      color:#0a0d12;
-      font-weight:600;
-      font-size:0.85rem;
-      padding:10px 18px;
-      border-radius:999px;
-      text-decoration:none;
-      transition:transform .15s ease, box-shadow .15s ease;
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SWP9HFCCHE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-SWP9HFCCHE');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domina tu Multiefectos — Ebook para guitarristas de alabanza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0d12;
+      --bg-1: #0d1117;
+      --card: #12171f;
+      --card-2: #161c25;
+      --border: #212a35;
+      --border-soft: #1a212a;
+      --green: #a3e635;
+      --green-2: #7ec924;
+      --green-dim: #3f5a1a;
+      --text: #f4f6f8;
+      --text-soft: #aab4c0;
+      --text-mute: #6d7887;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --maxw: 1120px;
+      font-size: 16px;
     }
-    .topbar-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 20px rgba(163,230,53,0.25); }
-  }
 
-  /* ---------- Kicker / eyebrow ---------- */
-  .kicker{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-size:0.72rem;
-    font-weight:700;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--green);
-    margin-bottom:18px;
-  }
-  .kicker::before{
-    content:"";
-    width:7px; height:7px;
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 12px 2px rgba(163,230,53,0.7);
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  h1,h2,h3{
-    font-weight:800;
-    letter-spacing:-0.01em;
-    line-height:1.15;
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    padding:88px 0 60px;
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:48px;
-    align-items:center;
-  }
-  @media(min-width:960px){
-    .hero-grid{ grid-template-columns: 1.05fr 0.95fr; gap:64px; }
-  }
-  .hero h1{
-    font-size:clamp(2.1rem, 5vw, 3.2rem);
-    margin-bottom:22px;
-  }
-  .hero h1 .accent{ color:var(--green); }
-  .hero p.sub{
-    font-size:1.05rem;
-    color:var(--text-soft);
-    max-width:520px;
-    margin-bottom:32px;
-  }
-  .cta-row{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:18px;
-  }
-  .btn-primary{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    background:var(--green);
-    color:#0a0d12;
-    font-weight:700;
-    font-size:1rem;
-    padding:17px 30px;
-    border-radius:999px;
-    text-decoration:none;
-    border:none;
-    cursor:pointer;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(163,230,53,0.28); }
-  .btn-primary svg{ width:18px; height:18px; }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-  .meta-row{
-    display:flex; flex-wrap:wrap; gap:10px 22px;
-    font-size:0.85rem; color:var(--text-mute); margin-top:18px;
-  }
-  .meta-row span{ display:inline-flex; align-items:center; gap:7px; }
-  .meta-row svg{ width:15px; height:15px; color:var(--green); flex-shrink:0; }
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
 
-  /* ---------- Signal chain diagram (signature visual) ---------- */
-  .chain-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:32px 20px 26px;
-  }
-  .chain-card .chain-label{
-    font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--text-mute); margin-bottom:22px; text-align:center;
-  }
-  .chain-svg{ width:100%; height:auto; display:block; }
-  .chain-node-title{ fill:var(--text); font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; }
-  .chain-node-sub{ fill:var(--text-mute); font-family:'Poppins',sans-serif; font-weight:500; font-size:10.5px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ---------- Section shell ---------- */
-  .section{ padding:76px 0; }
-  .section-head{ max-width:640px; margin-bottom:44px; }
-  .section h2{ font-size:clamp(1.6rem,3.4vw,2.15rem); margin-bottom:14px; }
-  .section-head p{ color:var(--text-soft); font-size:1rem; }
+    a {
+      color: inherit;
+    }
 
-  /* ---------- Problema ---------- */
-  .problem-grid{
-    display:grid; grid-template-columns:1fr; gap:36px;
-  }
-  @media(min-width:900px){ .problem-grid{ grid-template-columns:1fr 1fr; gap:48px; } }
-  .problem-text p{ color:var(--text-soft); margin-bottom:16px; }
-  .problem-text p:last-child{ margin-bottom:0; }
-  .problem-text strong{ color:var(--text); }
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-  .checklist-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:30px;
-  }
-  .checklist-card h3{ font-size:1.05rem; margin-bottom:20px; }
-  .checklist{ list-style:none; display:flex; flex-direction:column; gap:16px; }
-  .checklist li{
-    display:flex; gap:12px; align-items:flex-start;
-    font-size:0.94rem; color:var(--text-soft);
-  }
-  .checklist li svg{ width:18px; height:18px; color:var(--green); flex-shrink:0; margin-top:2px; }
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
 
-  /* ---------- Esto es / esto no es ---------- */
-  .compare-grid{
-    display:grid; grid-template-columns:1fr; gap:22px;
-  }
-  @media(min-width:820px){ .compare-grid{ grid-template-columns:1fr 1fr; } }
-  .compare-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:30px;
-  }
-  .compare-card.is-yes{ border-color:rgba(163,230,53,0.3); }
-  .compare-card h3{ font-size:1.05rem; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
-  .compare-card h3 svg{ width:20px; height:20px; }
-  .compare-card.is-yes h3 svg{ color:var(--green); }
-  .compare-card.is-no h3 svg{ color:var(--text-mute); }
-  .compare-list{ list-style:none; display:flex; flex-direction:column; gap:13px; }
-  .compare-list li{ font-size:0.92rem; color:var(--text-soft); padding-left:18px; position:relative; }
-  .compare-list li::before{
-    content:"—"; position:absolute; left:0; color:var(--text-mute);
-  }
-  .compare-card.is-yes .compare-list li::before{ content:"✓"; color:var(--green); font-weight:700; }
+    /* Ambient glow blobs, matching the ebook's dark + green look */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  .implement-note{
-    margin-top:26px;
-    background:var(--card-2);
-    border:1px solid var(--border-soft);
-    border-radius:var(--radius-sm);
-    padding:18px 22px;
-    font-size:0.9rem;
-    color:var(--text-soft);
-  }
-  .implement-note strong{ color:var(--text); }
+    .glow-a {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.35), transparent 70%);
+      top: -160px;
+      right: -180px;
+    }
 
-  /* ---------- Beneficios ---------- */
-  .benefit-grid{
-    display:grid; grid-template-columns:1fr; gap:18px;
-  }
-  @media(min-width:720px){ .benefit-grid{ grid-template-columns:1fr 1fr; } }
-  @media(min-width:1040px){ .benefit-grid{ grid-template-columns:1fr 1fr 1fr; } }
-  .benefit-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius-sm);
-    padding:24px;
-  }
-  .benefit-card .num{
-    font-size:0.75rem; font-weight:700; color:var(--green); letter-spacing:0.08em; margin-bottom:10px; display:block;
-  }
-  .benefit-card p{ font-size:0.92rem; color:var(--text-soft); }
-  .benefit-card p strong{ color:var(--text); }
+    .glow-b {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.22), transparent 70%);
+      top: 900px;
+      left: -220px;
+    }
 
-  /* ---------- Capítulos (diagram flow) ---------- */
-  .chapters{
-    display:flex; flex-direction:column;
-  }
-  .chapter-row{
-    display:grid;
-    grid-template-columns:48px 1fr;
-    gap:20px;
-    position:relative;
-    padding-bottom:34px;
-  }
-  .chapter-row:last-child{ padding-bottom:0; }
-  .chapter-rail{
-    position:relative;
-    display:flex; justify-content:center;
-  }
-  .chapter-dot{
-    width:40px; height:40px;
-    border-radius:50%;
-    background:var(--card-2);
-    border:1.5px solid var(--green);
-    color:var(--green);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:0.85rem;
-    z-index:2;
-  }
-  .chapter-row:not(:last-child) .chapter-rail::after{
-    content:"";
-    position:absolute;
-    top:40px; bottom:-34px;
-    left:50%;
-    width:2px;
-    transform:translateX(-50%);
-    background:linear-gradient(var(--green-dim), var(--border));
-  }
-  .chapter-body{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius-sm);
-    padding:20px 22px;
-  }
-  .chapter-body h3{ font-size:1rem; margin-bottom:8px; }
-  .chapter-body p{ font-size:0.9rem; color:var(--text-soft); }
+    .glow-c {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.20), transparent 70%);
+      bottom: -160px;
+      right: -160px;
+    }
 
-  /* ---------- Bonos ---------- */
-  .bonus-grid{
-    display:grid; grid-template-columns:1fr; gap:18px; margin-top:44px;
-  }
-  @media(min-width:820px){ .bonus-grid{ grid-template-columns:1fr 1fr 1fr; } }
-  .bonus-card{
-    background:var(--card-2);
-    border:1px dashed var(--border);
-    border-radius:var(--radius-sm);
-    padding:22px;
-  }
-  .bonus-tag{
-    display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.08em;
-    color:#0a0d12; background:var(--green); padding:4px 10px; border-radius:999px; margin-bottom:12px;
-    text-transform:uppercase;
-  }
-  .bonus-card h3{ font-size:0.98rem; margin-bottom:8px; }
-  .bonus-card p{ font-size:0.88rem; color:var(--text-soft); }
+    section {
+      position: relative;
+      z-index: 1;
+    }
 
-  /* ---------- Autor ---------- */
-  .author-grid{
-    display:grid; grid-template-columns:1fr; gap:32px; align-items:center;
-  }
-  @media(min-width:860px){ .author-grid{ grid-template-columns:300px 1fr; gap:44px; } }
-  .author-photo{
-    width:100%;
-    aspect-ratio:4/5;
-    border-radius:var(--radius);
-    background:
-      radial-gradient(circle at 30% 20%, rgba(163,230,53,0.18), transparent 60%),
-      var(--card-2);
-    border:1px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-    color:var(--text-mute);
-    font-size:0.82rem;
-    text-align:center;
-    padding:20px;
-  }
-  .author-copy p{ color:var(--text-soft); margin-bottom:16px; }
-  .author-copy p:last-of-type{ margin-bottom:0; }
-  .pull-quote{
-    border-left:3px solid var(--green);
-    padding:4px 0 4px 20px;
-    margin:22px 0;
-    font-size:1.02rem;
-    font-weight:500;
-    color:var(--text);
-  }
-  .author-sign{ margin-top:20px; font-style:italic; color:var(--text-mute); }
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 13, 18, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
 
-  /* ---------- Prueba / validación ---------- */
-  .proof-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:34px;
-    display:grid;
-    grid-template-columns:1fr;
-    gap:28px;
-  }
-  @media(min-width:860px){ .proof-card{ grid-template-columns:220px 1fr; } }
-  .proof-stat{
-    display:flex; flex-direction:column; justify-content:center;
-    border-right:none;
-  }
-  @media(min-width:860px){ .proof-stat{ border-right:1px solid var(--border-soft); padding-right:28px; } }
-  .proof-stat .big{ font-size:2.6rem; font-weight:800; color:var(--green); line-height:1; }
-  .proof-stat .label{ font-size:0.85rem; color:var(--text-soft); margin-top:8px; }
-  .audio-list{ display:flex; flex-direction:column; gap:14px; }
-  .audio-item{ display:flex; flex-direction:column; gap:8px; }
-  .audio-item .audio-label{ font-size:0.82rem; color:var(--text-mute); font-weight:600; }
-  audio{ width:100%; height:36px; filter:invert(0.92) hue-rotate(60deg) saturate(0.5); border-radius:8px; }
+    .topbar-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  /* ---------- Precio ---------- */
-  .price-card{
-    background:linear-gradient(180deg, var(--card-2), var(--card));
-    border:1px solid rgba(163,230,53,0.35);
-    border-radius:var(--radius);
-    padding:40px;
-    max-width:560px;
-    margin:0 auto;
-    text-align:center;
-  }
-  .price-card .kicker{ justify-content:center; }
-  .price-includes{ list-style:none; text-align:left; display:flex; flex-direction:column; gap:12px; margin:26px 0 30px; }
-  .price-includes li{ display:flex; gap:10px; font-size:0.92rem; color:var(--text-soft); }
-  .price-includes li svg{ width:17px; height:17px; color:var(--green); flex-shrink:0; margin-top:2px; }
-  .price-tag{ font-size:3rem; font-weight:800; margin-bottom:2px; }
-  .price-tag span{ font-size:1.1rem; font-weight:600; color:var(--text-mute); }
-  .price-note{ font-size:0.82rem; color:var(--text-mute); margin-bottom:24px; }
-  .price-card .btn-primary{ width:100%; justify-content:center; }
-  .guarantee-line{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    margin-top:20px; font-size:0.85rem; color:var(--text-soft);
-  }
-  .guarantee-line svg{ width:16px; height:16px; color:var(--green); }
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
 
-  /* ---------- FAQ ---------- */
-  .faq-item{
-    border-bottom:1px solid var(--border-soft);
-  }
-  .faq-item:first-child{ border-top:1px solid var(--border-soft); }
-  .faq-q{
-    width:100%;
-    background:none; border:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-    padding:20px 4px;
-    text-align:left;
-    color:var(--text);
-    font-family:'Poppins',sans-serif;
-    font-size:0.98rem;
-    font-weight:600;
-  }
-  .faq-q svg{ width:18px; height:18px; color:var(--green); flex-shrink:0; transition:transform .2s ease; }
-  .faq-item.open .faq-q svg{ transform:rotate(45deg); }
-  .faq-a{
-    max-height:0; overflow:hidden;
-    transition:max-height .25s ease;
-  }
-  .faq-a-inner{ padding:0 4px 20px; color:var(--text-soft); font-size:0.9rem; max-width:640px; }
+    .brand span {
+      color: var(--green);
+    }
 
-  /* ---------- Cierre ---------- */
-  .closing{
-    text-align:center;
-    padding:80px 0 40px;
-  }
-  .closing h2{ font-size:clamp(1.7rem,3.6vw,2.3rem); max-width:680px; margin:0 auto 18px; }
-  .closing p{ color:var(--text-soft); max-width:560px; margin:0 auto 34px; }
-  .closing .cta-row{ justify-content:center; }
+    .topbar-cta {
+      display: none;
+    }
 
-  /* ---------- Footer ---------- */
-  footer{
-    border-top:1px solid var(--border-soft);
-    padding:36px 0 44px;
-  }
-  .disclaimer{
-    font-size:0.78rem; color:var(--text-mute); max-width:760px; line-height:1.7;
-  }
-  .footer-brand{ font-weight:700; margin-bottom:14px; font-size:0.95rem; }
-  .footer-brand span{ color:var(--green); }
+    @media(min-width:720px) {
+      .topbar-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--green);
+        color: #0a0d12;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 10px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
 
-  /* ---------- Sticky mobile CTA ---------- */
-  .sticky-cta{
-    position:fixed;
-    left:0; right:0; bottom:0;
-    z-index:60;
-    background:rgba(10,13,18,0.92);
-    backdrop-filter:blur(10px);
-    border-top:1px solid var(--border);
-    padding:12px 18px;
-    display:flex; align-items:center; justify-content:space-between; gap:14px;
-    transform:translateY(120%);
-    transition:transform .3s ease;
-  }
-  .sticky-cta.show{ transform:translateY(0); }
-  .sticky-cta .price{ font-weight:700; font-size:0.95rem; }
-  .sticky-cta .price small{ display:block; font-weight:500; color:var(--text-mute); font-size:0.7rem; }
-  .sticky-cta .btn-primary{ padding:12px 22px; font-size:0.88rem; }
-  @media(min-width:720px){ .sticky-cta{ display:none; } }
+      .topbar-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(163, 230, 53, 0.25);
+      }
+    }
 
-  /* ---------- Reveal on scroll ---------- */
-  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-</style>
+    /* ---------- Kicker / eyebrow ---------- */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px 2px rgba(163, 230, 53, 0.7);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 88px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media(min-width:960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 64px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .accent {
+      color: var(--green);
+    }
+
+    .hero p.sub {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: #0a0d12;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 17px 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(163, 230, 53, 0.28);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.85rem;
+      color: var(--text-mute);
+      margin-top: 18px;
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meta-row svg {
+      width: 15px;
+      height: 15px;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ---------- Signal chain diagram (signature visual) ---------- */
+    .chain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px 26px;
+    }
+
+    .chain-card .chain-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .chain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chain-node-title {
+      fill: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .chain-node-sub {
+      fill: var(--text-mute);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 10.5px;
+    }
+
+    /* ---------- Section shell ---------- */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .section h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    /* ---------- Problema ---------- */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media(min-width:900px) {
+      .problem-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    .problem-text p {
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .problem-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .problem-text strong {
+      color: var(--text);
+    }
+
+    .checklist-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .checklist-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: var(--text-soft);
+    }
+
+    .checklist li svg {
+      width: 18px;
+      height: 18px;
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ---------- Esto es / esto no es ---------- */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media(min-width:820px) {
+      .compare-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .compare-card.is-yes {
+      border-color: rgba(163, 230, 53, 0.3);
+    }
+
+    .compare-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-card h3 svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .compare-card.is-yes h3 svg {
+      color: var(--green);
+    }
+
+    .compare-card.is-no h3 svg {
+      color: var(--text-mute);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .compare-list li {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .compare-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--text-mute);
+    }
+
+    .compare-card.is-yes .compare-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .implement-note {
+      margin-top: 26px;
+      background: var(--card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .implement-note strong {
+      color: var(--text);
+    }
+
+    /* ---------- Beneficios ---------- */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media(min-width:720px) {
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(min-width:1040px) {
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .benefit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+    }
+
+    .benefit-card .num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .benefit-card p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .benefit-card p strong {
+      color: var(--text);
+    }
+
+    /* ---------- Capítulos (diagram flow) ---------- */
+    .chapters {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      position: relative;
+      padding-bottom: 34px;
+    }
+
+    .chapter-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .chapter-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .chapter-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-2);
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      z-index: 2;
+    }
+
+    .chapter-row:not(:last-child) .chapter-rail::after {
+      content: "";
+      position: absolute;
+      top: 40px;
+      bottom: -34px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(var(--green-dim), var(--border));
+    }
+
+    .chapter-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .chapter-body h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .chapter-body p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* ---------- Bonos ---------- */
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    @media(min-width:820px) {
+      .bonus-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .bonus-card {
+      background: var(--card-2);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+    }
+
+    .bonus-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0a0d12;
+      background: var(--green);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .bonus-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .bonus-card p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    /* ---------- Autor ---------- */
+    .author-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media(min-width:860px) {
+      .author-grid {
+        grid-template-columns: 300px 1fr;
+        gap: 44px;
+      }
+    }
+
+    .author-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(163, 230, 53, 0.18), transparent 60%),
+        var(--card-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mute);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .author-copy p {
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .author-copy p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .pull-quote {
+      border-left: 3px solid var(--green);
+      padding: 4px 0 4px 20px;
+      margin: 22px 0;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .author-sign {
+      margin-top: 20px;
+      font-style: italic;
+      color: var(--text-mute);
+    }
+
+    /* ---------- Prueba / validación ---------- */
+    .proof-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media(min-width:860px) {
+      .proof-card {
+        grid-template-columns: 220px 1fr;
+      }
+    }
+
+    .proof-stat {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: none;
+    }
+
+    @media(min-width:860px) {
+      .proof-stat {
+        border-right: 1px solid var(--border-soft);
+        padding-right: 28px;
+      }
+    }
+
+    .proof-stat .big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .proof-stat .label {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-top: 8px;
+    }
+
+    .audio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .audio-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .audio-item .audio-label {
+      font-size: 0.82rem;
+      color: var(--text-mute);
+      font-weight: 600;
+    }
+
+    audio {
+      width: 100%;
+      height: 36px;
+      filter: invert(0.92) hue-rotate(60deg) saturate(0.5);
+      border-radius: 8px;
+    }
+
+    /* ---------- Precio ---------- */
+    .price-card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .price-card .kicker {
+      justify-content: center;
+    }
+
+    .price-includes {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 26px 0 30px;
+    }
+
+    .price-includes li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .price-includes li svg {
+      width: 17px;
+      height: 17px;
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .price-tag {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .price-tag span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-mute);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--text-mute);
+      margin-bottom: 24px;
+    }
+
+    .price-card .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .guarantee-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .guarantee-line svg {
+      width: 16px;
+      height: 16px;
+      color: var(--green);
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-item {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 4px;
+      text-align: left;
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .faq-q svg {
+      width: 18px;
+      height: 18px;
+      color: var(--green);
+      flex-shrink: 0;
+      transition: transform .2s ease;
+    }
+
+    .faq-item.open .faq-q svg {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .25s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 4px 20px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      max-width: 640px;
+    }
+
+    /* ---------- Cierre ---------- */
+    .closing {
+      text-align: center;
+      padding: 80px 0 40px;
+    }
+
+    .closing h2 {
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      max-width: 680px;
+      margin: 0 auto 18px;
+    }
+
+    .closing p {
+      color: var(--text-soft);
+      max-width: 560px;
+      margin: 0 auto 34px;
+    }
+
+    .closing .cta-row {
+      justify-content: center;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 36px 0 44px;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: var(--text-mute);
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .footer-brand span {
+      color: var(--green);
+    }
+
+    /* ---------- Sticky mobile CTA ---------- */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(10, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transform: translateY(120%);
+      transition: transform .3s ease;
+    }
+
+    .sticky-cta.show {
+      transform: translateY(0);
+    }
+
+    .sticky-cta .price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .sticky-cta .price small {
+      display: block;
+      font-weight: 500;
+      color: var(--text-mute);
+      font-size: 0.7rem;
+    }
+
+    .sticky-cta .btn-primary {
+      padding: 12px 22px;
+      font-size: 0.88rem;
+    }
+
+    @media(min-width:720px) {
+      .sticky-cta {
+        display: none;
+      }
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
+
 <body>
 
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand">Domina tu <span>Multiefectos</span></div>
-      <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="topbar-cta">Empezar a armar mejores presets</a>
+      <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="topbar-cta">Empezar a armar
+        mejores presets</a>
     </div>
   </div>
 
@@ -518,38 +1032,53 @@
       <div class="hero-grid">
         <div>
           <div class="kicker">Para guitarristas de alabanza en Latinoamérica</div>
-          <h1>Deja de improvisar tus tonos. Aprende a armar presets que <span class="accent">sí funcionan</span>, capítulo por capítulo, en español.</h1>
-          <p class="sub">Una guía corta y práctica — pensada para cualquier multiefectos, con ejemplos reales en Ampero — que puedes leer y aplicar en un fin de semana, no en un curso de meses.</p>
+          <h1>Deja de improvisar tus tonos. Aprende a armar presets que <span class="accent">sí funcionan</span>,
+            capítulo por capítulo, en español.</h1>
+          <p class="sub">Una guía corta y práctica — pensada para cualquier multiefectos, con ejemplos reales en Ampero
+            — que puedes leer y aplicar en un fin de semana, no en un curso de meses.</p>
           <div class="cta-row">
             <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="btn-primary">
               Empezar a armar mejores presets
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </a>
           </div>
           <div class="meta-row">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Acceso inmediato</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Garantía de 7 días</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.25V3M12 21v-3.25M18.5 12H21M3 12h2.5M17.3 6.7l1.6-1.6M5.1 18.9l1.6-1.6M17.3 17.3l1.6 1.6M5.1 5.1l1.6 1.6"/></svg>Español, para cualquier multiefectos</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>Acceso inmediato</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>Garantía de 7 días</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M12 6.25V3M12 21v-3.25M18.5 12H21M3 12h2.5M17.3 6.7l1.6-1.6M5.1 18.9l1.6-1.6M17.3 17.3l1.6 1.6M5.1 5.1l1.6 1.6" />
+              </svg>Español, para cualquier multiefectos</span>
           </div>
         </div>
 
         <div class="chain-card">
           <div class="chain-label">De la guitarra a tu sonido, con criterio</div>
           <svg class="chain-svg" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="34" cy="85" r="6" fill="#a3e635"/>
+            <circle cx="34" cy="85" r="6" fill="#a3e635" />
             <text x="34" y="122" text-anchor="middle" class="chain-node-title">Guitarra</text>
 
-            <path d="M50 85 H108" stroke="#a3e635" stroke-width="2" fill="none"/>
-            <path d="M108 85 L99 80 M108 85 L99 90" stroke="#a3e635" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 85 H108" stroke="#a3e635" stroke-width="2" fill="none" />
+            <path d="M108 85 L99 80 M108 85 L99 90" stroke="#a3e635" stroke-width="2" fill="none" stroke-linecap="round"
+              stroke-linejoin="round" />
 
-            <rect x="112" y="52" width="130" height="66" rx="12" fill="#161c25" stroke="#3f5a1a"/>
+            <rect x="112" y="52" width="130" height="66" rx="12" fill="#161c25" stroke="#3f5a1a" />
             <text x="177" y="82" text-anchor="middle" class="chain-node-title">Multiefectos</text>
             <text x="177" y="100" text-anchor="middle" class="chain-node-sub">ordena los bloques</text>
 
-            <path d="M242 85 H300" stroke="#a3e635" stroke-width="2" fill="none"/>
-            <path d="M300 85 L291 80 M300 85 L291 90" stroke="#a3e635" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M242 85 H300" stroke="#a3e635" stroke-width="2" fill="none" />
+            <path d="M300 85 L291 80 M300 85 L291 90" stroke="#a3e635" stroke-width="2" fill="none"
+              stroke-linecap="round" stroke-linejoin="round" />
 
-            <rect x="304" y="52" width="80" height="66" rx="12" fill="#161c25" stroke="#a3e635" stroke-opacity="0.6"/>
+            <rect x="304" y="52" width="80" height="66" rx="12" fill="#161c25" stroke="#a3e635" stroke-opacity="0.6" />
             <text x="344" y="82" text-anchor="middle" class="chain-node-title">Tu sonido</text>
             <text x="344" y="100" text-anchor="middle" class="chain-node-sub">con criterio</text>
           </svg>
@@ -567,19 +1096,38 @@
       </div>
       <div class="problem-grid">
         <div class="problem-text reveal">
-          <p>Copias presets de YouTube o de foros y en tu pedal, con tu guitarra y tu amplificador, simplemente no suenan igual. No es que no tengas oído — es que nadie te explicó <strong>por qué</strong> un preset funciona: por qué el delay va después de la distorsión y no antes, por qué el orden de los bloques cambia todo, o por qué a veces se pierde volumen al activar dos efectos juntos.</p>
-          <p>Así que sigues probando. Domingo tras domingo, ensayo tras ensayo, ajustando en el último minuto antes de tocar. Y cuando no queda bien, te toca disimular frente al equipo de alabanza.</p>
-          <p>Si sigues así, seguirás dependiendo de encontrar por casualidad el video correcto — en un idioma que no siempre es el tuyo — en lugar de tener un criterio propio para armar cualquier sonido que necesites.</p>
+          <p>Copias presets de YouTube o de foros y en tu pedal, con tu guitarra y tu amplificador, simplemente no
+            suenan igual. No es que no tengas oído — es que nadie te explicó <strong>por qué</strong> un preset
+            funciona: por qué el delay va después de la distorsión y no antes, por qué el orden de los bloques cambia
+            todo, o por qué a veces se pierde volumen al activar dos efectos juntos.</p>
+          <p>Así que sigues probando. Domingo tras domingo, ensayo tras ensayo, ajustando en el último minuto antes de
+            tocar. Y cuando no queda bien, te toca disimular frente al equipo de alabanza.</p>
+          <p>Si sigues así, seguirás dependiendo de encontrar por casualidad el video correcto — en un idioma que no
+            siempre es el tuyo — en lugar de tener un criterio propio para armar cualquier sonido que necesites.</p>
         </div>
         <div class="checklist-card reveal">
           <h3>Esto es para ti si…</h3>
           <ul class="checklist">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Tienes un multiefectos (Ampero u otro) y sigues sin entender por qué el orden de los efectos importa.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Copias presets de internet y en tu equipo suenan distinto — o simplemente no suenan bien.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Tocas en el equipo de alabanza de tu iglesia y quieres dejar de improvisar tu tono cada domingo.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Te cuesta encontrar contenido de calidad sobre multiefectos en español.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ya intentaste aprender por YouTube, pero son videos sueltos que no te dan un método.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Tienes poco tiempo entre semana y necesitas algo directo, no un curso de 10 horas.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Tienes un multiefectos (Ampero u otro) y sigues sin entender por qué el orden de los efectos
+              importa.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Copias presets de internet y en tu equipo suenan distinto — o simplemente no suenan bien.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Tocas en el equipo de alabanza de tu iglesia y quieres dejar de improvisar tu tono cada domingo.
+            </li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Te cuesta encontrar contenido de calidad sobre multiefectos en español.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Ya intentaste aprender por YouTube, pero son videos sueltos que no te dan un método.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>Tienes poco tiempo entre semana y necesitas algo directo, no un curso de 10 horas.</li>
           </ul>
         </div>
       </div>
@@ -595,7 +1143,9 @@
       </div>
       <div class="compare-grid">
         <div class="compare-card is-yes reveal">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Esto sí es</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Esto sí es</h3>
           <ul class="compare-list">
             <li>Una guía práctica de 6 capítulos que te enseña a pensar tu cadena de señal desde cero.</li>
             <li>Un método para diagnosticar por qué un preset no suena bien y corregirlo tú mismo.</li>
@@ -603,7 +1153,9 @@
           </ul>
         </div>
         <div class="compare-card is-no reveal">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Esto no es</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>Esto no es</h3>
           <ul class="compare-list">
             <li>Un curso de guitarra ni de teoría musical.</li>
             <li>Una lista mágica de presets "perfectos" sin ajustarlos a tu guitarra, ampli o sala.</li>
@@ -612,7 +1164,9 @@
         </div>
       </div>
       <div class="implement-note reveal">
-        <strong>Lo que debes poner de tu parte:</strong> leer los 6 capítulos, aplicar lo aprendido en tu propio equipo y ajustar según tu guitarra, amplificador y sala. El ebook te da el método; el resultado en tu sonido depende de que lo practiques.
+        <strong>Lo que debes poner de tu parte:</strong> leer los 6 capítulos, aplicar lo aprendido en tu propio equipo
+        y ajustar según tu guitarra, amplificador y sala. El ebook te da el método; el resultado en tu sonido depende de
+        que lo practiques.
       </div>
     </div>
   </section>
@@ -623,15 +1177,31 @@
       <div class="section-head reveal">
         <div class="kicker">La solución</div>
         <h2>El puente entre lo que ya sabes tocar y lo que no sabes configurar</h2>
-        <p>No es un manual técnico lleno de jerga. Está escrito como si un amigo con más años en esto te sentara a explicarte, paso a paso, cómo piensa un preset antes de armarlo — el razonamiento detrás de cada decisión, no una lista para copiar sin entender.</p>
+        <p>No es un manual técnico lleno de jerga. Está escrito como si un amigo con más años en esto te sentara a
+          explicarte, paso a paso, cómo piensa un preset antes de armarlo — el razonamiento detrás de cada decisión, no
+          una lista para copiar sin entender.</p>
       </div>
       <div class="benefit-grid">
-        <div class="benefit-card reveal"><span class="num">01</span><p><strong>Entiendes</strong> por qué el orden de los bloques cambia el resultado, no solo memorizas configuraciones.</p></div>
-        <div class="benefit-card reveal"><span class="num">02</span><p><strong>Armas</strong> tus propios presets desde cero, ajustados a tu guitarra y tu amplificador.</p></div>
-        <div class="benefit-card reveal"><span class="num">03</span><p><strong>Diagnosticas</strong> por qué un sonido queda sucio, débil o con ruido, sin depender de prueba y error.</p></div>
-        <div class="benefit-card reveal"><span class="num">04</span><p><strong>Adaptas</strong> cualquier preset que encuentres en internet a tu propio equipo.</p></div>
-        <div class="benefit-card reveal"><span class="num">05</span><p><strong>Evitas</strong> el momento incómodo de ajustar el tono a último minuto antes del servicio.</p></div>
-        <div class="benefit-card reveal"><span class="num">06</span><p><strong>Ahorras</strong> las horas que hoy pierdes probando configuraciones al azar.</p></div>
+        <div class="benefit-card reveal"><span class="num">01</span>
+          <p><strong>Entiendes</strong> por qué el orden de los bloques cambia el resultado, no solo memorizas
+            configuraciones.</p>
+        </div>
+        <div class="benefit-card reveal"><span class="num">02</span>
+          <p><strong>Armas</strong> tus propios presets desde cero, ajustados a tu guitarra y tu amplificador.</p>
+        </div>
+        <div class="benefit-card reveal"><span class="num">03</span>
+          <p><strong>Diagnosticas</strong> por qué un sonido queda sucio, débil o con ruido, sin depender de prueba y
+            error.</p>
+        </div>
+        <div class="benefit-card reveal"><span class="num">04</span>
+          <p><strong>Adaptas</strong> cualquier preset que encuentres en internet a tu propio equipo.</p>
+        </div>
+        <div class="benefit-card reveal"><span class="num">05</span>
+          <p><strong>Evitas</strong> el momento incómodo de ajustar el tono a último minuto antes del servicio.</p>
+        </div>
+        <div class="benefit-card reveal"><span class="num">06</span>
+          <p><strong>Ahorras</strong> las horas que hoy pierdes probando configuraciones al azar.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -642,33 +1212,69 @@
       <div class="section-head reveal">
         <div class="kicker">Qué aprenderás</div>
         <h2>Capítulo por capítulo</h2>
-        <p>Cada capítulo resuelve un problema específico — no son solo temas, son los pasos en el orden en que realmente los necesitas.</p>
+        <p>Cada capítulo resuelve un problema específico — no son solo temas, son los pasos en el orden en que realmente
+          los necesitas.</p>
       </div>
 
       <div class="chapters">
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">1</div></div>
-          <div class="chapter-body"><h3>Fundamentos de la cadena de señal</h3><p>Resuelve el "¿por dónde empiezo?". Cómo viaja tu señal desde la guitarra hasta la salida, y por qué esto es la base de todo lo demás.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">1</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Fundamentos de la cadena de señal</h3>
+            <p>Resuelve el "¿por dónde empiezo?". Cómo viaja tu señal desde la guitarra hasta la salida, y por qué esto
+              es la base de todo lo demás.</p>
+          </div>
         </div>
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">2</div></div>
-          <div class="chapter-body"><h3>Orden de bloques</h3><p>Resuelve el "¿por qué mi preset copiado no suena igual?". Qué efecto va antes, cuál después, y qué pasa cuando el orden está mal.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">2</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Orden de bloques</h3>
+            <p>Resuelve el "¿por qué mi preset copiado no suena igual?". Qué efecto va antes, cuál después, y qué pasa
+              cuando el orden está mal.</p>
+          </div>
         </div>
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">3</div></div>
-          <div class="chapter-body"><h3>Ruteo</h3><p>Resuelve los problemas de volumen desigual o efectos que se pisan entre sí. Cómo rutear tu señal para que cada bloque haga su trabajo.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">3</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Ruteo</h3>
+            <p>Resuelve los problemas de volumen desigual o efectos que se pisan entre sí. Cómo rutear tu señal para que
+              cada bloque haga su trabajo.</p>
+          </div>
         </div>
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">4</div></div>
-          <div class="chapter-body"><h3>Construcción de presets</h3><p>De la teoría a la práctica: armas un preset completo desde cero, con criterio, no por ensayo y error.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">4</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Construcción de presets</h3>
+            <p>De la teoría a la práctica: armas un preset completo desde cero, con criterio, no por ensayo y error.</p>
+          </div>
         </div>
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">5</div></div>
-          <div class="chapter-body"><h3>Diagnóstico de problemas</h3><p>Resuelve el "algo suena mal y no sé qué es". Identificas y corriges ruido, pérdida de señal y saturación no deseada.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">5</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Diagnóstico de problemas</h3>
+            <p>Resuelve el "algo suena mal y no sé qué es". Identificas y corriges ruido, pérdida de señal y saturación
+              no deseada.</p>
+          </div>
         </div>
         <div class="chapter-row reveal">
-          <div class="chapter-rail"><div class="chapter-dot">6</div></div>
-          <div class="chapter-body"><h3>Aplicación práctica</h3><p>Cierre del proceso: cómo llevar todo lo aprendido a tu contexto real de alabanza — domingo, ensayo, distintas canciones.</p></div>
+          <div class="chapter-rail">
+            <div class="chapter-dot">6</div>
+          </div>
+          <div class="chapter-body">
+            <h3>Aplicación práctica</h3>
+            <p>Cierre del proceso: cómo llevar todo lo aprendido a tu contexto real de alabanza — domingo, ensayo,
+              distintas canciones.</p>
+          </div>
         </div>
       </div>
 
@@ -701,13 +1307,23 @@
       </div>
       <div class="author-grid">
         <div class="author-photo reveal" id="authorPhoto">
-          <img src="images/david-perfil.jpg" alt="David tocando guitarra" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius);" onerror="this.style.display='none'; this.parentElement.querySelector('.photo-fallback').style.display='flex';">
-          <span class="photo-fallback" style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">[ Foto real de David tocando — falta subir images/david-perfil.jpg ]</span>
+          <img src="images/david-perfil.jpg" alt="David tocando guitarra"
+            style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius);"
+            onerror="this.style.display='none'; this.parentElement.querySelector('.photo-fallback').style.display='flex';">
+          <span class="photo-fallback"
+            style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">[ Foto real de
+            David tocando — falta subir images/david-perfil.jpg ]</span>
         </div>
         <div class="author-copy reveal">
-          <p>Llevo más de 10 años tocando guitarra y más de 7 usando multiefectos, la mayoría de ese tiempo en el equipo de alabanza de mi iglesia. Pasé por el mismo problema que resuelve este ebook: pasar horas ajustando presets a prueba y error porque nadie me explicaba el porqué detrás de cada configuración.</p>
-          <blockquote class="pull-quote">No es que no tengas oído — es que nadie te explicó por qué un preset funciona.</blockquote>
-          <p>Con formación en ingeniería de sistemas y diseño UI/UX, terminé abordando mi equipo como algo que se puede entender y estructurar — no como una caja de sorpresas. Empecé a compartir mis presets gratis y me di cuenta de que el problema no era solo mío: es de cualquiera que toca alabanza en español y no encuentra contenido claro, porque casi todo lo bueno está en inglés o portugués.</p>
+          <p>Llevo más de 10 años tocando guitarra y más de 7 usando multiefectos, la mayoría de ese tiempo en el equipo
+            de alabanza de mi iglesia. Pasé por el mismo problema que resuelve este ebook: pasar horas ajustando presets
+            a prueba y error porque nadie me explicaba el porqué detrás de cada configuración.</p>
+          <blockquote class="pull-quote">No es que no tengas oído — es que nadie te explicó por qué un preset funciona.
+          </blockquote>
+          <p>Con formación en ingeniería de sistemas y diseño UI/UX, terminé abordando mi equipo como algo que se puede
+            entender y estructurar — no como una caja de sorpresas. Empecé a compartir mis presets gratis y me di cuenta
+            de que el problema no era solo mío: es de cualquiera que toca alabanza en español y no encuentra contenido
+            claro, porque casi todo lo bueno está en inglés o portugués.</p>
           <p>Este ebook es la guía que me hubiera gustado tener cuando empecé.</p>
           <div class="author-sign">— David</div>
         </div>
@@ -725,18 +1341,19 @@
       <div class="proof-card reveal">
         <div class="proof-stat">
           <div class="big">85</div>
-          <div class="label">descargas del primer preset gratuito en solo 2 semanas, con pagos voluntarios desde $1.</div>
+          <div class="label">descargas del primer preset gratuito en solo 2 semanas, con pagos voluntarios desde $1.
+          </div>
         </div>
         <div class="audio-list">
           <div class="audio-item">
             <span class="audio-label">Antes — preset sin orden de bloques correcto</span>
-            <audio controls src="audio/antes.mp3"></audio>
+            <audio controls src="audios/malo.wav"></audio>
           </div>
           <div class="audio-item">
             <span class="audio-label">Después — mismo preset aplicando el capítulo 2</span>
-            <audio controls src="audio/despues.mp3"></audio>
+            <audio controls src="audios/bueno.wav"></audio>
           </div>
-          <p style="font-size:0.78rem; color:var(--text-mute); margin-top:4px;">Nota para David: coloca aquí antes.mp3 y despues.mp3 dentro de la carpeta /audio del repo.</p>
+
         </div>
       </div>
     </div>
@@ -750,20 +1367,35 @@
         <div class="kicker">Acceso completo</div>
         <h2>Domina tu Multiefectos</h2>
         <ul class="price-includes">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ebook completo — 6 capítulos en español</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Checklist de diagnóstico rápido</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Presets descargables (familia Ampero)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Clips de audio A/B</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Acceso de por vida — descarga digital</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Ebook completo — 6 capítulos en español</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Checklist de diagnóstico rápido</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Presets descargables (familia Ampero)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Clips de audio A/B</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>Acceso de por vida — descarga digital</li>
         </ul>
         <div class="price-tag">$9 <span>USD · pago único</span></div>
         <div class="price-note">Entrega inmediata tras la compra, vía Hotmart.</div>
         <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="btn-primary">
           Empezar a armar mejores presets
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
         <div class="guarantee-line">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          </svg>
           Garantía de satisfacción de 7 días
         </div>
       </div>
@@ -781,65 +1413,108 @@
 
         <div class="faq-item">
           <button class="faq-q">¿Es para principiantes?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Sí. Está escrito para alguien que ya toca guitarra pero recién empieza con multiefectos, sin dar por hecho que ya sabes de rutas ni cadenas de señal.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Sí. Está escrito para alguien que ya toca guitarra pero recién empieza con
+              multiefectos, sin dar por hecho que ya sabes de rutas ni cadenas de señal.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Cuánto tiempo necesito para terminarlo?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Son 6 capítulos cortos y prácticos. Puedes leerlo completo en un fin de semana, o en sesiones de 20–30 minutos entre semana.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Son 6 capítulos cortos y prácticos. Puedes leerlo completo en un fin de semana, o
+              en sesiones de 20–30 minutos entre semana.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Necesito experiencia técnica previa?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">No. Está escrito en lenguaje sencillo, sin asumir que ya sabes términos técnicos de antemano.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">No. Está escrito en lenguaje sencillo, sin asumir que ya sabes términos técnicos de
+              antemano.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Necesito el Ampero Stage 2 para que me sirva?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">No. Los fundamentos aplican a cualquier multiefectos. Los presets bonus están hechos y probados en Ampero Stage 2; si tienes Ampero Stomp 2 o Ampero 2 deberían funcionar igual de bien, aunque no está 100% verificado en esos modelos.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">No. Los fundamentos aplican a cualquier multiefectos. Los presets bonus están
+              hechos y probados en Ampero Stage 2; si tienes Ampero Stomp 2 o Ampero 2 deberían funcionar igual de bien,
+              aunque no está 100% verificado en esos modelos.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Cuándo recibo el acceso?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Inmediatamente después de tu compra, vía Hotmart.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Inmediatamente después de tu compra, vía Hotmart.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Durante cuánto tiempo tendré acceso?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">De por vida. Es una descarga digital que te queda para siempre.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">De por vida. Es una descarga digital que te queda para siempre.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Incluye soporte o acompañamiento?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">No incluye mentoría personalizada ni comunidad, pero puedes escribir directamente si tienes dudas puntuales.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">No incluye mentoría personalizada ni comunidad, pero puedes escribir directamente
+              si tienes dudas puntuales.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Puedo pagar en cuotas?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">No, es un pago único de $9 USD.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">No, es un pago único de $9 USD.</div>
+          </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q">¿Cómo funciona la garantía?
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Tienes 7 días desde tu compra para pedir reembolso si sientes que no era lo que esperabas.</div></div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Tienes 7 días desde tu compra para pedir reembolso si sientes que no era lo que
+              esperabas.</div>
+          </div>
         </div>
 
       </div>
@@ -851,11 +1526,15 @@
     <div class="wrap">
       <div class="kicker" style="justify-content:center;">Tu siguiente paso</div>
       <h2 class="reveal">Hoy sigues armando tus tonos a prueba y error. Puedes cambiar eso.</h2>
-      <p class="reveal">Entiende por qué cada bloque va donde va, construye presets con criterio propio, y deja de depender de encontrar por casualidad el video correcto.</p>
+      <p class="reveal">Entiende por qué cada bloque va donde va, construye presets con criterio propio, y deja de
+        depender de encontrar por casualidad el video correcto.</p>
       <div class="cta-row reveal">
         <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="btn-primary">
           Empezar a armar mejores presets
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
       </div>
     </div>
@@ -864,7 +1543,11 @@
   <footer>
     <div class="wrap">
       <div class="footer-brand">Domina tu <span>Multiefectos</span></div>
-      <p class="disclaimer">Este ebook es una guía educativa. Comprarlo no garantiza automáticamente un resultado específico en tu sonido: el avance depende de tu equipo, tu forma de aplicar lo aprendido y tu práctica constante. Los ejemplos de audio y presets están hechos en referencia al Hotone Ampero Stage 2 y pueden requerir ajustes en otros modelos o marcas. Este producto no sustituye asesoría técnica personalizada de un profesional cuando el problema sea de hardware.</p>
+      <p class="disclaimer">Este ebook es una guía educativa. Comprarlo no garantiza automáticamente un resultado
+        específico en tu sonido: el avance depende de tu equipo, tu forma de aplicar lo aprendido y tu práctica
+        constante. Los ejemplos de audio y presets están hechos en referencia al Hotone Ampero Stage 2 y pueden requerir
+        ajustes en otros modelos o marcas. Este producto no sustituye asesoría técnica personalizada de un profesional
+        cuando el problema sea de hardware.</p>
     </div>
   </footer>
 
@@ -873,58 +1556,59 @@
     <a href="https://pay.hotmart.com/T107142099K" target="_blank" rel="noopener" class="btn-primary">Ver oferta</a>
   </div>
 
-<script>
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(function(item){
-    var btn = item.querySelector('.faq-q');
-    var ans = item.querySelector('.faq-a');
-    btn.addEventListener('click', function(){
-      var isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(o){
-        if(o !== item){
-          o.classList.remove('open');
-          o.querySelector('.faq-a').style.maxHeight = null;
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      var btn = item.querySelector('.faq-q');
+      var ans = item.querySelector('.faq-a');
+      btn.addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function (o) {
+          if (o !== item) {
+            o.classList.remove('open');
+            o.querySelector('.faq-a').style.maxHeight = null;
+          }
+        });
+        if (isOpen) {
+          item.classList.remove('open');
+          ans.style.maxHeight = null;
+        } else {
+          item.classList.add('open');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
         }
       });
-      if(isOpen){
-        item.classList.remove('open');
-        ans.style.maxHeight = null;
-      } else {
-        item.classList.add('open');
-        ans.style.maxHeight = ans.scrollHeight + 'px';
-      }
     });
-  });
 
-  // Reveal on scroll
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
-  }
+    // Reveal on scroll
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }
 
-  // Sticky mobile CTA after hero
-  var hero = document.querySelector('.hero');
-  var sticky = document.getElementById('stickyCta');
-  if(hero && sticky && 'IntersectionObserver' in window){
-    var heroObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(!entry.isIntersecting){ sticky.classList.add('show'); }
-        else { sticky.classList.remove('show'); }
-      });
-    }, { threshold: 0 });
-    heroObs.observe(hero);
-  }
-</script>
+    // Sticky mobile CTA after hero
+    var hero = document.querySelector('.hero');
+    var sticky = document.getElementById('stickyCta');
+    if (hero && sticky && 'IntersectionObserver' in window) {
+      var heroObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { sticky.classList.add('show'); }
+          else { sticky.classList.remove('show'); }
+        });
+      }, { threshold: 0 });
+      heroObs.observe(hero);
+    }
+  </script>
 
 </body>
+
 </html>
